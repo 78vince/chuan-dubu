@@ -24,6 +24,15 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/just-passing-by/owner/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }

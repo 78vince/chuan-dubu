@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>業主投放 Dashboard｜我就路過，怎麼就開吃了？｜銓Dubu嘟布韓式豆腐煲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;
+  --ink:#1E1D1B;--muted:#6E675C;--paper:#F6F1E7;--raised:#FFFDF8;--line:#E3D9C6;
+  --navy:#1F2633;--navy-soft:#2D3648;--gold:#B8935A;--gold-l:#D4B27A;--gold-bg:#F3E9D4;
+  --red:#C71211;--red-bg:#FCEBEB;--ok:#1E7A46;--ok-bg:#E6F4EC;--r:8px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.7 var(--sans)}
+a{color:#8A6A3A}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* Header */
+.top{background:var(--navy);color:#EFE3CC;border-bottom:3px solid var(--gold)}
+.top .wrap{padding-top:24px;padding-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.top small{letter-spacing:.26em;color:var(--gold-l);font-size:12px;display:block}
+.top h1{margin:6px 0 4px;font:900 28px/1.25 var(--serif);background:linear-gradient(180deg,#F5E2B6,#C59F63);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{margin:0;font-size:13.5px;opacity:.85}
+.top-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.badge-period{display:inline-flex;align-items:center;gap:6px;background:rgba(199,18,17,.22);border:1px solid rgba(239,140,140,.45);color:#FFD8D6;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
+.badge-organic{font-size:12px;color:var(--gold-l);opacity:.9}
+
+/* Sticky Nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:none;font:500 14.5px var(--sans);padding:7px 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:.15s}
+nav button:hover{color:var(--navy);background:rgba(31,38,51,.06)}
+nav button[aria-selected=true]{background:var(--navy);color:#EFE3CC}
+
+/* Layout */
+main{padding:24px 0 80px}
+section[hidden]{display:none}
+h2{font:900 22px/1.3 var(--serif);margin:4px 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3{font:700 17px/1.4 var(--serif);margin:0 0 10px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(31,38,51,.04)}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.muted{color:var(--muted);font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* Buttons & Chips */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 14px var(--sans);padding:8px 16px;border-radius:999px;border:1px solid var(--navy);background:var(--navy);color:#EFE3CC;cursor:pointer;text-decoration:none;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.15s}
+.btn:hover{background:var(--navy-soft)}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.ghost:hover{background:rgba(31,38,51,.06)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{filter:brightness(.95)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn.xs{padding:3px 10px;font-size:12px}
+.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--gold-bg);color:#6B4F26;font-weight:500}
+.chip.red{background:var(--red-bg);color:#9B1312}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.navy{background:#E8ECF3;color:var(--navy)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#FBF7EE}
+
+/* Progress Tracker Banner */
+.prog-card{background:linear-gradient(135deg,#FFFDF8 0%,#F9F2E2 100%);border:1px solid #DFCFAF}
+.prog-bar-wrap{height:10px;background:#E8DEC8;border-radius:999px;overflow:hidden;margin:10px 0 14px}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));width:0%;transition:width .3s ease;border-radius:999px}
+.day-pills{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+@media(max-width:640px){.day-pills{grid-template-columns:repeat(3,1fr)}}
+.day-pill{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;text-align:left;cursor:pointer;transition:.15s;font-family:var(--sans)}
+.day-pill:hover{border-color:var(--gold);transform:translateY(-1px)}
+.day-pill .d{font:900 16px/1.1 var(--serif);color:var(--navy)}
+.day-pill .t{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+.day-pill .s{font-size:11.5px;font-weight:700;margin-top:4px;display:inline-block}
+.day-pill.done{background:var(--ok-bg);border-color:#A8D8BC}
+.day-pill.done .s{color:var(--ok)}
+.day-pill.today{border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(184,147,90,.16)}
+.day-pill.today .s{color:#8A6A3A}
+
+/* Schedule Action Cards */
+.act{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--raised);margin-bottom:14px;position:relative;transition:.2s}
+.act.next{border:2px solid var(--gold);box-shadow:0 4px 16px rgba(184,147,90,.14)}
+.act.next::before{content:"下一步建議發布";position:absolute;top:-11px;left:16px;background:var(--gold);color:#fff;font-size:11.5px;font-weight:700;padding:1px 10px;border-radius:999px}
+.act.all-done{border-color:#A8D8BC;background:#FAFDFB}
+.act.all-done::before{content:"✓ 當日全平台已發布";position:absolute;top:-11px;left:16px;background:var(--ok);color:#fff;font-size:11.5px;font-weight:700;padding:1px 10px;border-radius:999px}
+.act .dt{border-right:1px solid var(--line);padding-right:14px;font-variant-numeric:tabular-nums}
+.act .dt b{display:block;font:900 24px/1.1 var(--serif);color:var(--navy)}
+.act .dt .wd{font-size:12.5px;color:var(--muted)}
+.act .dt .tm{display:inline-block;margin-top:8px;font:700 16px var(--sans);color:var(--red);background:var(--red-bg);padding:2px 8px;border-radius:6px}
+.act .dt .slot{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.act h4{margin:4px 0 6px;font:700 17.5px/1.35 var(--serif)}
+.act-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.thumb-mini{width:54px;height:96px;border-radius:6px;object-fit:cover;border:1px solid var(--line);cursor:pointer;flex:none;background:#111}
+
+/* Interactive Checklist inside Schedule Card */
+.chk-list{display:grid;gap:6px;margin:10px 0 12px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;padding:8px 11px;border-radius:6px;border:1px solid #EAE2D2;background:#FBF7EE;cursor:pointer;transition:.15s;user-select:none}
+.chk-item:hover{border-color:var(--gold-l)}
+.chk-item input{margin-top:3px;width:17px;height:17px;accent-color:var(--ok);cursor:pointer;flex:none}
+.chk-item.checked{background:var(--ok-bg);border-color:#B5DFC6}
+.chk-item.checked .chk-txt{text-decoration:line-through;color:var(--muted)}
+.chk-plat{font-weight:700;font-size:13px;color:var(--navy);margin-right:6px}
+.chk-txt{font-size:13.5px;line-height:1.5}
+
+/* Posts & Video Library */
+.ep-card{display:grid;gap:18px;margin-bottom:20px}
+.ep-card>*{min-width:0}
+@media(min-width:780px){.ep-card{grid-template-columns:250px 1fr}}
+.vid-box{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vid-box video{width:100%;aspect-ratio:9/16;background:#111;border-radius:6px;border:1px solid var(--line);display:block}
+.vid-meta{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.copy-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 10px}
+.copy-tab{font:500 13px var(--sans);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#FBF7EE;color:var(--muted);cursor:pointer}
+.copy-tab.on{background:var(--navy);border-color:var(--navy);color:#EFE3CC}
+pre.copy-box{white-space:pre-wrap;word-break:break-word;font:400 14px/1.8 var(--sans);background:#FBF7EE;border:1px dashed #D8CBB3;border-radius:6px;padding:12px 14px;margin:0 0 10px}
+.egg-tip{background:#FFF8E7;border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0;font-size:13px;margin:8px 0 12px;color:#574322}
+
+/* Guide Steps */
+.step-list{counter-reset:st;list-style:none;padding:0;margin:0}
+.step-list li{counter-increment:st;position:relative;padding:0 0 12px 34px;font-size:14.5px}
+.step-list li:last-child{padding-bottom:0}
+.step-list li::before{content:counter(st);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#EFE3CC;font:700 12.5px/24px var(--sans);text-align:center}
+ul.note{margin:0;padding-left:20px}
+ul.note li{margin:5px 0;font-size:14.5px}
+
+/* Filter Bar */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filter-btn{font:500 13px var(--sans);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.filter-btn.on{background:var(--navy);color:#EFE3CC;border-color:var(--navy)}
+
+/* Video Modal */
+.modal{position:fixed;inset:0;background:rgba(15,18,24,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.on{display:flex}
+.modal-box{background:var(--raised);border-radius:10px;max-width:400px;width:100%;padding:14px;position:relative;border:1px solid var(--line)}
+.modal-box video{width:100%;aspect-ratio:9/16;max-height:74vh;background:#000;border-radius:6px;display:block}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modal-close{background:none;border:1px solid var(--line);border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:16px;color:var(--ink)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#EFE3CC;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:60;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .top h1{font-size:23px}
+  .top-meta{align-items:flex-start}
+  .act{grid-template-columns:1fr;gap:10px;padding:14px}
+  .act .dt{border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .act .dt b{font-size:20px}
+  .act .dt .tm{margin-top:0}
+  .act .dt .slot{margin-top:0}
+  nav button{padding:6px 12px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <small>OWNER DASHBOARD · 業主投放專區</small>
+      <h1>我就路過，怎麼就開吃了？</h1>
+      <p>銓Dubu嘟布韓式豆腐煲 義華店｜6 支系列短影音自然曝光投放排程</p>
+    </div>
+    <div class="top-meta">
+      <span class="badge-period">📅 2026/12/14（一）～ 12/19（六）</span>
+      <span class="badge-organic">純自然流量曝光 · IG Reels × FB Reels × LINE VOOM / OA</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="ov" aria-selected="true">總覽與進度</button>
+    <button role="tab" data-tab="sched" aria-selected="false">每日投放排程</button>
+    <button role="tab" data-tab="posts" aria-selected="false">影片與文案庫</button>
+    <button role="tab" data-tab="guide" aria-selected="false">發布步驟教學</button>
+    <button role="tab" data-tab="faq" aria-selected="false">留言回覆話術</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. 總覽與進度 -->
+  <section id="ov">
+    <div class="card prog-card" style="margin-bottom:16px">
+      <div class="sp-between">
+        <div>
+          <h3 style="margin:0">6 天投放總進度</h3>
+          <span class="muted" id="progText">已勾選 0 / 26 項平台發布任務（自動儲存在本機瀏覽器）</span>
+        </div>
+        <span class="chip ok" id="progPct">0%</span>
+      </div>
+      <div class="prog-bar-wrap"><div class="prog-bar" id="progBar"></div></div>
+      <div class="day-pills" id="dayPills"></div>
+    </div>
+
+    <h2>接下來要發 <span class="muted" style="font-weight:400;font-size:13.5px" id="todayLabel"></span></h2>
+    <div id="nextUp"></div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card">
+        <h3>這次投放策略重點</h3>
+        <ul class="note">
+          <li><b>6 天連續日更（EP01 → EP06）</b>：12/14（一）開跑至 12/19（六）壓軸，每天 1 支養出短影音演算法推播慣性。</li>
+          <li><b>純自然流量、不投廣告</b>：靠「1 秒抓眼球進場 × 店員淡定接待 × 品牌片尾後反轉彩蛋」衝高完播與轉發。</li>
+          <li><b>用餐前黃金時段交錯</b>：平日交錯 <b>11:30（午餐前）</b> 與 <b>17:30（下班晚餐前）</b>，週六提前 <b>11:00</b> 搶假日早午覓食潮。</li>
+          <li><b>三平台免費分工</b>：IG Reels 主打非粉絲曝光（發完轉限動）、FB Reels 打卡觸及三民區在地客、LINE VOOM 每日同步（12/14 與 12/19 加發 LINE OA 群發，省額度又集中拉高觀看）。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>共用門市資訊（一鍵複製）</h3>
+        <p class="muted" style="margin-top:0">每篇 IG / FB / LINE 文案已內建門市資訊；若要單獨回覆客人或補貼留言可用這裡：</p>
+        <pre class="copy-box" id="storeInfoBox"></pre>
+        <div class="row">
+          <button class="btn sm" data-copy="storeInfoBox">複製門市資訊</button>
+          <button class="btn sm ghost" data-copy="baseTagsBox">複製共用 Hashtag</button>
+        </div>
+        <pre class="copy-box" id="baseTagsBox" style="display:none"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 每日投放排程 -->
+  <section id="sched" hidden>
+    <div class="sp-between" style="margin-bottom:8px">
+      <h2 style="margin:0">每日投放排程表（12/14 – 12/19）</h2>
+      <button class="btn xs ghost" id="resetBtn">重置勾選進度</button>
+    </div>
+    <p class="muted" style="margin-top:0">依照日期與建議時間發布，發完一個平台就打一個勾，系統會自動記住進度。</p>
+    <div class="filter-bar">
+      <button class="filter-btn on" data-filter="all">全部 6 天</button>
+      <button class="filter-btn" data-filter="todo">尚未完成</button>
+      <button class="filter-btn" data-filter="done">已全部完成</button>
+    </div>
+    <div id="schedList"></div>
+  </section>
+
+  <!-- 3. 影片與文案庫 -->
+  <section id="posts" hidden>
+    <h2>影片預覽下載與各平台文案</h2>
+    <p class="muted" style="margin-top:-6px">全部 6 支皆為 1080×1920（9:16 直式）成片，可直接上傳 IG Reels、FB Reels 與 LINE VOOM。按「複製文案」即可直接貼上。</p>
+    <div id="postList"></div>
+  </section>
+
+  <!-- 4. 發布步驟教學 -->
+  <section id="guide" hidden>
+    <h2>各平台發布步驟教學</h2>
+    <p class="muted" style="margin-top:-6px">每天只需花 5 分鐘，照以下順序操作就能把自然曝光拉到最大。</p>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>1. Instagram Reels（主力曝光）</h3>
+        <ol class="step-list">
+          <li>先在本頁點「<b>下載影片</b>」，將當天 MP4 存到手機相簿。</li>
+          <li>打開 IG 按「＋」→ 選「<b>連續短片（Reels）</b>」→ 選剛下載的影片。</li>
+          <li><b>設定封面圖（重要）</b>：點「編輯封面」，滑動挑選<b>人物最清楚、畫面最吸睛</b>的那一格（避開黑畫面或模糊過場）。</li>
+          <li>貼上本頁提供的「<b>IG / FB 文案</b>」（已含 Hashtag 與義華店地址）。</li>
+          <li><b>新增地點</b>：搜尋並選取「<b>銓Dubu嘟布韓式豆腐煲 義華店</b>」，讓高雄三民區周邊用戶更容易刷到。</li>
+          <li><b>同步 Facebook</b>：往下滑開啟「<b>推薦到 Facebook / 分享到 Facebook</b>」，一次同步兩個平台（或改用下方 FB 步驟手動發）。</li>
+          <li>發布後立刻按影片旁的「紙飛機」→「<b>新增至限時動態</b>」，加上地點貼紙與引導語（例如：一定要看到最後彩蛋 👀）。</li>
+        </ol>
+        <div class="egg-tip" style="margin-bottom:0">💡 <b>12/14 首播必做</b>：EP01 發布完成後，點右上角「⋯」→「<b>置頂到主頁</b>」，讓之後點進主頁的新客人第一眼就看到系列首集。</div>
+      </div>
+
+      <div class="card">
+        <h3>2. Facebook Reels（在地與家庭客）</h3>
+        <ol class="step-list">
+          <li>若 IG 已開啟「同步分享到 Facebook」，FB 會自動出現該支 Reels，只需打開 FB 確認文案完整、補上地點標籤即可。</li>
+          <li>若要<b>分開手動發布</b>（推薦，觸及更穩）：打開 FB 粉專 → 點「<b>Reels</b>」→ 上傳同一支 9:16 影片。</li>
+          <li>貼上「<b>IG / FB 文案</b>」，並點「<b>打卡地點</b>」選「銓Dubu嘟布韓式豆腐煲 義華店」。</li>
+          <li>發布完成後，點「<b>分享 → 分享到粉專動態</b>」，讓習慣滑 FB 動態牆的熟客也能看到。</li>
+          <li>可於發布後在<b>第一則留言</b>貼上線上點餐連結（<code>https://findpos.tw/pk/3818</code>），避免正文放連結被降低觸及。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>3. LINE VOOM & LINE 官方帳號</h3>
+        <ol class="step-list">
+          <li><b>每日同步 LINE VOOM（免費不扣額度）</b>：打開「LINE Official Account」App → 點左下角「<b>VOOM</b>」→ 按「＋」建立貼文。</li>
+          <li>選取當天影片上傳，貼上本頁的「<b>LINE VOOM 文案</b>」後發布，讓 LINE 探索頁與既有好友都能刷到。</li>
+          <li><b>12/14（一）首播 & 12/19（六）壓軸加碼 LINE OA 群發</b>：在這兩天打開「群發訊息」→ 新增「影片訊息」或「文字＋VOOM 貼文連結」，貼上本頁準備好的「<b>LINE OA 群發推播文案</b>」發送給所有好友。</li>
+          <li>其餘 4 天（12/15–12/18）<b>不發群發訊息</b>，只發 LINE VOOM，既不打擾好友又能省下免費訊息則數。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>4. 自然流量放大 4 個小技巧</h3>
+        <ul class="note">
+          <li><b>黃金 30 分鐘必回留言</b>：剛發布前 30 分鐘有人留言（哪怕只回一個「哈哈」），馬上用幽默口吻回覆，演算法會判定互動熱烈、繼續推給更多人。</li>
+          <li><b>不硬塞推銷、不劇透彩蛋</b>：文案裡故意提醒「看到最後有彩蛋」，引導觀眾把 3 秒品牌片尾看完，完播率會大幅上升。</li>
+          <li><b>IG 精選動態收整</b>：可建立一個「我就路過」精選動態，把 6 天的限動收進去，之後隨時有人看。</li>
+          <li><b>順手分享到三民區社團（選配）</b>：12/14 首播或 12/19 聖誕壓軸，可視社規把 FB Reels 分享到「三民人」社團，增加在地曝光。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 留言回覆話術 -->
+  <section id="faq" hidden>
+    <h2>留言／私訊快速回覆話術</h2>
+    <p class="muted" style="margin-top:-6px">短影音發布後，有人留言時直接點「複製」微調回覆，互動越快自然觸及越高。</p>
+    <div class="grid g2" id="faqList"></div>
+  </section>
+
+</main>
+
+<!-- 影片預覽彈窗 -->
+<div class="modal" id="vidModal" aria-hidden="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <strong id="modalTitle" style="font-family:var(--serif);font-size:16px"></strong>
+      <button class="modal-close" id="modalClose" aria-label="關閉">✕</button>
+    </div>
+    <video id="modalVideo" controls playsinline></video>
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+      <span class="muted" id="modalInfo"></span>
+      <a class="btn sm" id="modalDl" download>下載原檔 MP4</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已複製</div>
+
+<script>
+const STORAGE_KEY = 'chuan_dubu_jpb_2026_12_v1';
+const STORE = `📍 銓Dubu嘟布韓式豆腐煲 義華店\n高雄市三民區義華路 468 號\n⏰ 11:00–13:30、17:00–21:30\n📞 訂位 0902-268-213`;
+const BASE_TAGS = `#我就路過怎麼就開吃了 #銓Dubu嘟布 #韓式豆腐煲 #高雄美食 #三民區美食 #義華路美食`;
+
+const EPISODES = [
+  {
+    ep: '01',
+    id: 'ep01',
+    date: '2026-12-14',
+    wd: '一',
+    time: '17:30',
+    slot: '週一下班晚餐前',
+    title: '閃機車',
+    fullTitle: 'EP01《閃機車》',
+    duration: '23 秒',
+    size: '19 MB',
+    video: '../video/ep01.mp4',
+    poster: '../video/ep01.jpg',
+    dlName: 'EP01_閃機車_銓Dubu.mp4',
+    coverTip: '建議選「主角閃機車跌進店門、店員淡定扶住」那格當封面，動作最有張力。',
+    egg: '片尾彩蛋：吃完走出門口突然失憶「我剛剛原本要去哪？」',
+    role: '系列首播破冰！23 秒節奏最快，IG Reels 發完記得「置頂到主頁」，並發第 1 次 LINE OA 群發。',
+    extraTags: '#高雄日常 #三民區晚餐',
+    tasks: [
+      { id: 'ig', plat: 'IG Reels', text: '上傳 EP01 影片＋貼文案＋打卡「義華店」＋發完「置頂到主頁」' },
+      { id: 'igs', plat: 'IG 限動', text: '轉發 EP01 到限動＋加「義華店」地點貼紙＋貼引導語' },
+      { id: 'fb', plat: 'FB Reels', text: '確認 IG 同步成功或手動上傳 FB Reels＋打卡＋轉發粉專動態' },
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP01 影片＋貼 LINE VOOM 文案（免費曝光）' },
+      { id: 'oa', plat: 'LINE OA 群發', text: '★ 首播推播：發送 LINE 官方帳號群發訊息通知好友開播' }
+    ],
+    igfb: `我就只是在義華路走個路，怎麼就開吃了？🍲😂
+
+閃個機車不小心跌進店裡，
+結果店員完全沒驚訝，順手扶住就幫我入座上鍋…
+（這服務會不會太絲滑了一點🤣）
+
+👀 一定要看到最後 3 秒片尾彩蛋！
+你也有過「本來只是路過，結果莫名吃飽出來」的經驗嗎？
+
+${STORE}
+
+${BASE_TAGS} #高雄日常 #三民區晚餐`,
+    story: `只是路過義華路，怎麼就開吃了？🍲\n⚠️ 一定要看到最後 3 秒彩蛋！\n（點進去看店員有多淡定 😂）`,
+    voom: `【新系列開播｜我就路過，怎麼就開吃了？EP01】🍲
+
+只是走在義華路閃個機車，下一秒熱騰騰的韓式豆腐煲已經端上桌了？！
+店員零遲疑神接待，看到最後 3 秒還有超真實彩蛋 😂
+
+接下來 12/14～12/19 連續 6 天每天一集，記得鎖定！
+
+${STORE}
+
+${BASE_TAGS}`,
+    oa: `🎬 銓Dubu嘟布 趣味短片系列開播啦！
+
+《我就路過，怎麼就開吃了？》EP01《閃機車》今日首播 🍲
+走在義華路只是想閃個機車，怎麼就莫名其妙坐下來吃豆腐煲了？
+（偷偷說：一定要看到最後 3 秒彩蛋 😂）
+
+👉 12/14（一）～ 12/19（六）連續 6 天每天更新一集！
+今晚不知道吃什麼？路過義華路 468 號，直接進來開吃暖胃剛剛好 🔥
+
+${STORE}`
+  },
+  {
+    ep: '02',
+    id: 'ep02',
+    date: '2026-12-15',
+    wd: '二',
+    time: '11:30',
+    slot: '週二午餐決策前',
+    title: '突如其來的雨',
+    fullTitle: 'EP02《突如其來的雨》',
+    duration: '27 秒',
+    size: '27 MB',
+    video: '../video/ep02.mp4',
+    poster: '../video/ep02.jpg',
+    dlName: 'EP02_突如其來的雨_銓Dubu.mp4',
+    coverTip: '建議選「主角抱頭衝進騎樓躲雨」或「店員推椅子精準接住」那格當封面。',
+    egg: '片尾彩蛋：鏡頭往上帶——原來是三樓住戶在陽台幫植物澆水！',
+    role: '週二午餐前 11:30 發布，大太陽淋水衝進店超有高雄日常感，片尾真相很容易引留言。',
+    extraTags: '#高雄午餐 #高雄天氣',
+    tasks: [
+      { id: 'ig', plat: 'IG Reels', text: '上傳 EP02 影片＋貼文案＋選清楚封面＋打卡「義華店」' },
+      { id: 'igs', plat: 'IG 限動', text: '轉發 EP02 到限動＋加地點貼紙＋引導看片尾真相' },
+      { id: 'fb', plat: 'FB Reels', text: '同步或手動發布 FB Reels＋打卡「義華店」＋轉發粉專動態' },
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP02 影片＋貼 LINE VOOM 文案' }
+    ],
+    igfb: `大太陽突然下雨？衝進騎樓躲個雨，怎麼又開吃了 ☀️🌧️🍲
+
+門一開腳滑差點摔倒，
+結果店員直接推出椅子精準接住，順勢送進座位上鍋…
+既然都坐好了，那只好先喝口熱湯了 😋
+
+👀 看到最後揭曉「這場雨的真相」，留言告訴我們你有沒有猜到！
+
+${STORE}
+
+${BASE_TAGS} #高雄午餐 #高雄天氣`,
+    story: `大太陽怎麼突然下雨？！☀️🌧️\n躲個雨直接被店員絲滑接住入座 🍲\n看到最後揭曉真相 😂`,
+    voom: `【我就路過，怎麼就開吃了？EP02｜突如其來的雨】🌧️🍲
+
+大太陽突然天降大雨，抱頭衝進騎樓躲雨，結果被店員推椅子精準接住直接開吃！
+看到最後 3 秒才知道這場雨到底哪來的 😂
+
+中午還沒決定吃什麼？來義華店喝一鍋熱呼呼的豆腐煲吧！
+
+${STORE}
+
+${BASE_TAGS}`,
+    oa: null
+  },
+  {
+    ep: '03',
+    id: 'ep03',
+    date: '2026-12-16',
+    wd: '三',
+    time: '17:30',
+    slot: '週三小週末晚餐前',
+    title: '黑白雙犬夾擊',
+    fullTitle: 'EP03《黑白雙犬夾擊》',
+    duration: '50 秒',
+    size: '35 MB',
+    video: '../video/ep03.mp4',
+    poster: '../video/ep03.jpg',
+    dlName: 'EP03_黑白雙犬夾擊_銓Dubu.mp4',
+    coverTip: '建議選「黑白兩隻大狗前後包夾」或「店員端上冒煙辣嫩豆腐煲」那格當封面。',
+    egg: '片尾彩蛋：店員在店門外蹲下來摸摸黑狗和白狗，兩隻狗開心搖尾巴笑著（原來是工讀生？！）',
+    role: '小週末晚餐前主打萌寵神反轉！非常容易被愛狗人士收藏轉傳，拉高整體自然曝光。',
+    extraTags: '#狗狗日常 #高雄韓式料理',
+    tasks: [
+      { id: 'ig', plat: 'IG Reels', text: '上傳 EP03 影片＋貼文案＋選清楚封面＋打卡「義華店」' },
+      { id: 'igs', plat: 'IG 限動', text: '轉發 EP03 到限動＋加地點貼紙＋標記愛狗朋友梗' },
+      { id: 'fb', plat: 'FB Reels', text: '同步或手動發布 FB Reels＋打卡「義華店」＋轉發粉專動態' },
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP03 影片＋貼 LINE VOOM 文案' }
+    ],
+    igfb: `前有大黑狗、後有大白狗…退無可退只好躲進豆腐煲店 🐕‍🦺🐕🍲
+
+驚魂未定回頭一看，店員已經優雅扶好椅背等你入座，
+剛端上桌的韓式辣嫩豆腐煲香氣撲鼻，瞬間被療癒到忘記剛才在怕什麼 🤤
+
+⚠️ 看到最後片尾彩蛋你會笑出來——
+原來外面的黑白雙犬根本是……🤫
+
+標記你身邊那個怕狗（或超愛狗）的朋友來看 👇
+
+${STORE}
+
+${BASE_TAGS} #狗狗日常 #高雄韓式料理`,
+    story: `前有黑狗、後有白狗，躲進店裡竟然直接被療癒 🍲\n⚠️ 最後片尾彩蛋反轉超可愛！一定要看 🐶`,
+    voom: `【我就路過，怎麼就開吃了？EP03｜黑白雙犬夾擊】🐶🍲
+
+走在路上被一黑一白兩隻大狗包夾，情急之下躲進銓Dubu，結果聞到滾燙豆腐煲香氣直接安心開吃！
+看到最後 3 秒才知道黑白雙犬的真面目，根本最佳員工吧 😂
+
+週三小週末，下班來一鍋暖呼呼的豆腐煲犒賞自己！
+
+${STORE}
+
+${BASE_TAGS}`,
+    oa: null
+  },
+  {
+    ep: '04',
+    id: 'ep04',
+    date: '2026-12-17',
+    wd: '四',
+    time: '11:30',
+    slot: '週四午餐決策前',
+    title: '空中抓鈔票，精準入座',
+    fullTitle: 'EP04《空中抓鈔票，精準入座》',
+    duration: '33 秒',
+    size: '26 MB',
+    video: '../video/ep04.mp4',
+    poster: '../video/ep04.jpg',
+    dlName: 'EP04_空中抓鈔票精準入座_銓Dubu.mp4',
+    coverTip: '建議選「主角飛身在半空中抓百元鈔」那格當封面，視覺衝擊力最強。',
+    egg: '片尾彩蛋：店門口其實是清潔人員拿著吹葉機在吹落葉！',
+    role: '週四午休紓壓喜劇，魔性動作最容易吸引重播，讓演算法持續把系列推給新受眾。',
+    extraTags: '#上班族午餐 #高雄平價美食',
+    tasks: [
+      { id: 'ig', plat: 'IG Reels', text: '上傳 EP04 影片＋貼文案＋選清楚封面＋打卡「義華店」' },
+      { id: 'igs', plat: 'IG 限動', text: '轉發 EP04 到限動＋加地點貼紙＋引導看怪風真相' },
+      { id: 'fb', plat: 'FB Reels', text: '同步或手動發布 FB Reels＋打卡「義華店」＋轉發粉專動態' },
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP04 影片＋貼 LINE VOOM 文案' }
+    ],
+    igfb: `百元鈔被怪風吹進店裡，飛身一抓…怎麼屁股就精準坐上餐椅了？💸🤸‍♂️🍲
+
+錢是保住了，但下一秒菜單、湯匙跟滾燙豆腐煲也全部就定位，
+這波操作根本天意要我吃一鍋吧 😂
+
+👀 最後 3 秒揭曉那陣「神助攻怪風」是誰吹的！
+週四中午別想了，就順著風進來吃一鍋吧 🔥
+
+${STORE}
+
+${BASE_TAGS} #上班族午餐 #高雄平價美食`,
+    story: `飛身抓鈔票結果精準入座 💸🍲\n這店員的反應速度也太快了吧 😂\n最後 3 秒揭曉怪風真相！`,
+    voom: `【我就路過，怎麼就開吃了？EP04｜空中抓鈔票，精準入座】💸🍲
+
+鈔票一飛進店裡，飛身一抓直接精準降落在餐椅上，店員零遲疑秒上鍋！
+看到最後才知道那陣神助攻怪風哪來的 😂
+
+週四午餐還沒著落？來義華店吃鍋暖胃最實在！
+
+${STORE}
+
+${BASE_TAGS}`,
+    oa: null
+  },
+  {
+    ep: '05',
+    id: 'ep05',
+    date: '2026-12-18',
+    wd: '五',
+    time: '17:30',
+    slot: '週五下班聚餐前',
+    title: '外星人誤按傳送鍵',
+    fullTitle: 'EP05《外星人誤按傳送鍵》',
+    duration: '41 秒',
+    size: '27 MB',
+    video: '../video/ep05.mp4',
+    poster: '../video/ep05.jpg',
+    dlName: 'EP05_外星人誤按傳送鍵_銓Dubu.mp4',
+    coverTip: '建議選「外星人一臉懵出現在店內座位」或「店員淡定微笑端鍋給外星人」那格當封面。',
+    egg: '片尾彩蛋：外星人傳送回飛碟駕駛艙，手上竟然還提著一袋外帶豆腐煲！',
+    role: '週五下班前腦洞全面升級！片尾外帶提袋自然帶出「內用外帶都方便」，預告明天聖誕壓軸。',
+    extraTags: '#高雄外帶美食 #週五晚餐',
+    tasks: [
+      { id: 'ig', plat: 'IG Reels', text: '上傳 EP05 影片＋貼文案＋選清楚封面＋打卡「義華店」' },
+      { id: 'igs', plat: 'IG 限動', text: '轉發 EP05 到限動＋加地點貼紙＋預告明天最終回' },
+      { id: 'fb', plat: 'FB Reels', text: '同步或手動發布 FB Reels＋打卡「義華店」＋轉發粉專動態' },
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP05 影片＋貼 LINE VOOM 文案' }
+    ],
+    igfb: `開飛碟打個噴嚏誤按傳送鍵，下一秒直接坐進義華店…🛸🤧🍲
+
+最猛的是我們店員完全見怪不怪，
+管你從哪個星系來的，坐下來就先給你一鍋滾燙豆腐煲 😌
+
+👀 一定要看到最後 3 秒彩蛋——
+外星人回飛碟前居然還順手帶了什麼回去？😂
+
+📣 明天（12/19）11:00 最終回壓軸，準備迎接最重量級的神秘嘉賓！
+
+${STORE}
+
+${BASE_TAGS} #高雄外帶美食 #週五晚餐`,
+    story: `外星人誤按傳送鍵，店員依然零遲疑上鍋 🛸🍲\n看他最後還順手帶走什麼 😂\n（明天 11:00 最終回壓軸！）`,
+    voom: `【我就路過，怎麼就開吃了？EP05｜外星人誤按傳送鍵】🛸🍲
+
+連外星人都被傳送來義華店了，店員照樣淡定微笑上鍋！
+看到最後 3 秒彩蛋：原來不只內用讚，連外星人都懂要外帶一鍋回飛碟 😂
+
+週五下班不想煮？內用外帶都歡迎！明天 11:00 最終回敬請期待 🎄
+
+${STORE}
+
+${BASE_TAGS}`,
+    oa: null
+  },
+  {
+    ep: '06',
+    id: 'ep06',
+    date: '2026-12-19',
+    wd: '六',
+    time: '11:00',
+    slot: '週六早午聖誕壓軸',
+    title: '聖誕老人滾進店',
+    fullTitle: 'EP06《聖誕老人滾進店》（聖誕壓軸）',
+    duration: '46 秒',
+    size: '39 MB',
+    video: '../video/ep06.mp4?v=202612082042',
+    poster: '../video/ep06.jpg?v=202612082042',
+    dlName: 'EP06_聖誕老人滾進店_銓Dubu.mp4',
+    coverTip: '建議選「聖誕老人坐在餐桌前、店員端上熱騰騰豆腐煲」那格當封面，節慶感滿分！',
+    egg: '片尾彩蛋：聖誕老人在夜空開心哼歌飛行，白鬍子上還掛著豆腐煲的菜渣！',
+    role: '系列壓軸最終回！週六 11:00 搶先點燃聖誕聚餐氣氛，並發第 2 次 LINE OA 群發收官。',
+    extraTags: '#高雄聖誕美食 #聖誕節聚餐',
+    tasks: [
+      { id: 'ig', plat: 'IG Reels', text: '上傳 EP06 壓軸影片＋貼文案＋選聖誕封面＋打卡「義華店」' },
+      { id: 'igs', plat: 'IG 限動', text: '轉發 EP06 到限動＋收進「我就路過」精選動態' },
+      { id: 'fb', plat: 'FB Reels', text: '同步或手動發布 FB Reels＋打卡「義華店」＋轉發粉專動態' },
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP06 影片＋貼 LINE VOOM 文案' },
+      { id: 'oa', plat: 'LINE OA 群發', text: '★ 聖誕壓軸推播：發送 LINE 官方帳號群發訊息收尾＋邀請週末/聖誕來店' }
+    ],
+    igfb: `【最終回壓軸】送禮物送到一半滾進豆腐煲店，聖誕老人也逃不過義華路的魔力 🎅🛷🍲
+
+雪橇一歪直接一路滾進店內，
+店員一樣優雅端上滾燙豆腐煲說一聲：「Merry X'mas！」🎄✨
+
+👀 最後 3 秒片尾彩蛋請放大看聖誕老人的白鬍子…🤣
+6 集《我就路過，怎麼就開吃了？》全數播畢！
+你最喜歡哪一集？留言告訴我們（EP01～EP06）👇
+
+提前祝大家聖誕快樂，這週末就來義華店吃鍋暖暖過節吧 ❤️
+
+${STORE}
+
+${BASE_TAGS} #高雄聖誕美食 #聖誕節聚餐`,
+    story: `🎅 最終回壓軸！聖誕老人直接滾進義華店開吃 🍲\n放大看最後 3 秒他的白鬍子 😂\n6 集全播畢，你最愛哪一集？`,
+    voom: `【最終回壓軸｜我就路過，怎麼就開吃了？EP06】🎅🍲
+
+連聖誕老人送禮物路過高雄，都忍不住滾進店裡先吃一鍋再飛！
+最後 3 秒白鬍子彩蛋太可愛，一定要看到底 🎄😂
+
+6 集全系列播畢！週末與聖誕週歡迎揪朋友來義華店吃鍋過節 ❤️
+
+${STORE}
+
+${BASE_TAGS}`,
+    oa: `🎅🎄 壓軸最終回！聖誕老人也滾進銓Dubu啦！
+
+《我就路過，怎麼就開吃了？》EP06《聖誕老人滾進店》正式上線 🍲
+連趕著送禮物的聖誕老人，都抵擋不了滾燙豆腐煲的香氣～
+（看到最後 3 秒記得注意他的白鬍子 😂）
+
+✨ 6 集全系列已經全部上線，歡迎到我們的 IG / FB / LINE VOOM 一次補齊！
+這個週末與即將到來的聖誕節，來義華店點一鍋熱騰騰的豆腐煲暖胃吧 ❤️
+
+${STORE}`
+  }
+];
+
+const FAQ = [
+  ['稱讚店員很淡定／服務很絲滑', '哈哈我們義華店店員受過專業訓練，不管你是滑進來、飛進來還是被傳送進來，第一件事都是先上熱湯 🍲😂'],
+  ['說片尾彩蛋好好笑／神反轉', '謝謝你有看到最後！！偷偷說每一集 3 秒片尾後面都有藏彩蛋，記得全部追起來 👀✨'],
+  ['問店在哪裡？好想吃！', `我們在高雄三民區義華路 468 號喔！\n營業時間：11:00–13:30、17:00–21:30\n下次「路過」直接進來開吃就對了 🍲🔥`],
+  ['問可以訂位嗎？有外帶嗎？', `內用外帶都可以喔！\n📞 訂位電話：0902-268-213\n📱 線上點餐外帶：https://findpos.tw/pk/3818\n歡迎來義華店吃鍋 💛`],
+  ['EP03 誇狗狗可愛／問店裡有狗嗎', '黑白雙犬是門口的神秘應援團啦 🐶😂 我們店裡沒有養狗，但有超療癒的滾燙辣嫩豆腐煲等你！'],
+  ['EP05/EP06 說腦洞開太大、超鬧', '哈哈哈從路人、狗狗一路演到外星人跟聖誕老人，下次說不定就是你路過不小心開吃了 🛸🎅🍲']
+];
+
+/* State (localStorage) */
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch (e) { return {}; }
+}
+function saveState(st) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+}
+let state = loadState();
+let currentFilter = 'all';
+
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const taskKey = (epId, tId) => `${epId}_${tId}`;
+const epStats = ep => {
+  const done = ep.tasks.filter(t => !!state[taskKey(ep.id, t.id)]).length;
+  return { done, total: ep.tasks.length, allDone: done === ep.tasks.length };
+};
+const totalStats = () => {
+  let done = 0, total = 0;
+  EPISODES.forEach(ep => { const s = epStats(ep); done += s.done; total += s.total; });
+  return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+};
+
+/* Date helpers (Taipei +08:00) */
+const now = new Date();
+const pad = n => String(n).padStart(2, '0');
+const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+const epTs = ep => new Date(`${ep.date}T${ep.time}:00+08:00`).getTime();
+const fmtMD = d => { const [, m, day] = d.split('-'); return `${Number(m)}/${Number(day)}`; };
+
+function getNextEp() {
+  // First uncompleted episode whose date >= today, or first uncompleted episode overall
+  const upcomingUnfinished = EPISODES.find(ep => !epStats(ep).allDone && ep.date >= todayStr);
+  if (upcomingUnfinished) return upcomingUnfinished;
+  return EPISODES.find(ep => !epStats(ep).allDone) || null;
+}
+
+/* Build Schedule Card HTML */
+function schedCardHTML(ep, isNext) {
+  const st = epStats(ep);
+  const cls = st.allDone ? ' all-done' : (isNext ? ' next' : '');
+  return `
+  <article class="act${cls}" id="sched-${ep.id}">
+    <div class="dt">
+      <b>${fmtMD(ep.date)}</b>
+      <span class="wd">星期${ep.wd}</span>
+      <span class="tm">${ep.time}</span>
+      <span class="slot">${ep.slot}</span>
+    </div>
+    <div>
+      <div class="act-head">
+        <div style="flex:1;min-width:200px">
+          <div class="row" style="gap:6px;margin-bottom:4px">
+            <span class="chip navy">EP${ep.ep}</span>
+            <span class="tag">${ep.duration} · ${ep.size}</span>
+            ${ep.oa ? '<span class="chip red">含 LINE OA 群發</span>' : ''}
+            <span class="chip ${st.allDone ? 'ok' : ''}">${st.done}/${st.total} 完成</span>
+          </div>
+          <h4>${ep.fullTitle}</h4>
+          <p class="muted" style="margin:0 0 6px">${ep.role}</p>
+        </div>
+        <img class="thumb-mini" src="${ep.poster}" alt="${ep.fullTitle}" data-preview="${ep.id}" title="點一下預覽影片">
+      </div>
+      <div class="chk-list">
+        ${ep.tasks.map(t => {
+          const k = taskKey(ep.id, t.id);
+          const ck = !!state[k];
+          return `<label class="chk-item${ck ? ' checked' : ''}">
+            <input type="checkbox" data-chk="${k}" ${ck ? 'checked' : ''}>
+            <span class="chk-txt"><span class="chk-plat">${t.plat}</span>${esc(t.text)}</span>
+          </label>`;
+        }).join('')}
+      </div>
+      <div class="row">
+        <button class="btn sm" data-goto="${ep.id}">複製各平台文案</button>
+        <a class="btn sm ghost" href="${ep.video}" download="${ep.dlName}">下載影片 MP4</a>
+        <button class="btn sm ghost" data-preview="${ep.id}">▶ 預覽影片</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* Render All Dynamic Views */
+function renderAll() {
+  const ts = totalStats();
+  document.getElementById('progText').textContent = `已勾選 ${ts.done} / ${ts.total} 項平台發布任務（進度自動存於本機瀏覽器）`;
+  document.getElementById('progPct').textContent = `${ts.pct}%`;
+  document.getElementById('progBar').style.width = `${ts.pct}%`;
+
+  const nextEp = getNextEp();
+
+  // Day pills
+  document.getElementById('dayPills').innerHTML = EPISODES.map(ep => {
+    const s = epStats(ep);
+    const isTodayOrNext = nextEp && nextEp.id === ep.id && !s.allDone;
+    return `<button class="day-pill${s.allDone ? ' done' : ''}${isTodayOrNext ? ' today' : ''}" data-jump="${ep.id}">
+      <div class="d">${fmtMD(ep.date)} (${ep.wd})</div>
+      <span class="t">${ep.time} · EP${ep.ep}</span>
+      <span class="s">${s.allDone ? '✓ 已完成' : `${s.done}/${s.total} 待發`}</span>
+    </button>`;
+  }).join('');
+
+  // Today label + Next up
+  document.getElementById('todayLabel').textContent = `今天：${fmtMD(todayStr)}`;
+  const nextBox = document.getElementById('nextUp');
+  if (!nextEp) {
+    nextBox.innerHTML = `<div class="card" style="border-color:#A8D8BC;background:var(--ok-bg)"><h3 style="color:var(--ok);margin-bottom:4px">🎉 太棒了！6 支短影音已全部投放完畢</h3><p class="muted" style="margin:0;color:#2C5E3F">12/14–12/19 全平台任務均已勾選完成。接下來可繼續回覆留言、把限動整理進「我就路過」IG 精選動態，延續聖誕週曝光熱度！</p></div>`;
+  } else {
+    nextBox.innerHTML = schedCardHTML(nextEp, true);
+  }
+
+  // Schedule list with filter
+  const filtered = EPISODES.filter(ep => {
+    const s = epStats(ep);
+    if (currentFilter === 'todo') return !s.allDone;
+    if (currentFilter === 'done') return s.allDone;
+    return true;
+  });
+  document.getElementById('schedList').innerHTML = filtered.length
+    ? filtered.map(ep => schedCardHTML(ep, nextEp && nextEp.id === ep.id)).join('')
+    : `<div class="card muted" style="text-align:center;padding:28px">目前篩選條件下沒有項目。</div>`;
+}
+
+/* Render Static Posts & FAQ */
+function renderStatic() {
+  document.getElementById('storeInfoBox').textContent = STORE;
+  document.getElementById('baseTagsBox').textContent = BASE_TAGS;
+
+  document.getElementById('postList').innerHTML = EPISODES.map(ep => {
+    const allTags = `${BASE_TAGS} ${ep.extraTags}`;
+    return `
+    <article class="card ep-card" id="post-${ep.id}">
+      <div class="vid-box">
+        <video src="${ep.video}" poster="${ep.poster}" controls playsinline preload="none"></video>
+        <div class="vid-meta">
+          <span>9:16 直式 · ${ep.duration}</span>
+          <span>${ep.size}</span>
+        </div>
+        <a class="btn sm" href="${ep.video}" download="${ep.dlName}" title="${ep.dlName}" style="width:100%">⬇ 下載 EP${ep.ep} 原檔 MP4</a>
+        <div class="muted" style="font-size:12px;line-height:1.5"><b>封面建議：</b>${esc(ep.coverTip)}</div>
+      </div>
+      <div>
+        <div class="sp-between">
+          <h3 style="margin:0">${ep.fullTitle}</h3>
+          <span class="chip">${fmtMD(ep.date)}（${ep.wd}）${ep.time}</span>
+        </div>
+        <div class="egg-tip">🥚 ${esc(ep.egg)}</div>
+
+        <div class="copy-tabs" data-ep="${ep.id}">
+          <button class="copy-tab on" data-kind="igfb">IG / FB Reels 文案</button>
+          <button class="copy-tab" data-kind="story">IG 限動引導語</button>
+          <button class="copy-tab" data-kind="voom">LINE VOOM 文案</button>
+          ${ep.oa ? '<button class="copy-tab" data-kind="oa">★ LINE OA 群發推播</button>' : ''}
+        </div>
+
+        <pre class="copy-box" id="box-${ep.id}">${esc(ep.igfb)}</pre>
+        <pre id="tags-${ep.id}" style="display:none">${esc(allTags)}</pre>
+
+        <div class="row">
+          <button class="btn sm" data-copy="box-${ep.id}">複製目前文案</button>
+          <button class="btn sm ghost" data-copy="tags-${ep.id}">只複製 Hashtag</button>
+          <button class="btn sm ghost" data-jump="${ep.id}">回排程表打勾</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  document.getElementById('faqList').innerHTML = FAQ.map((f, i) => `
+    <div class="card">
+      <h3>${esc(f[0])}</h3>
+      <pre class="copy-box" id="faq-${i}">${esc(f[1])}</pre>
+      <button class="btn sm" data-copy="faq-${i}">複製話術</button>
+    </div>`).join('');
+}
+
+/* Interactions */
+function switchTab(tabId) {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tabId));
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== tabId);
+  history.replaceState(null, '', '#' + tabId);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+function syncHash() {
+  const h = location.hash.slice(1);
+  if (h && document.querySelector(`nav button[data-tab="${h}"]`)) switchTab(h);
+}
+syncHash();
+window.addEventListener('hashchange', syncHash);
+
+const toast = m => {
+  const t = document.getElementById('toast');
+  t.textContent = m;
+  t.classList.add('on');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('on'), 1500);
+};
+
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); }
+  catch (e) {
+    const a = document.createElement('textarea');
+    a.value = s; document.body.appendChild(a); a.select();
+    document.execCommand('copy'); a.remove();
+  }
+}
+
+document.addEventListener('change', e => {
+  const chk = e.target.closest('input[data-chk]');
+  if (!chk) return;
+  state[chk.dataset.chk] = chk.checked;
+  saveState(state);
+  renderAll();
+  toast(chk.checked ? '✓ 已記錄為已發布' : '已取消勾選');
+});
+
+document.addEventListener('click', e => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const el = document.getElementById(cp.dataset.copy);
+    if (el) copyText(el.textContent).then(() => toast('已複製到剪貼簿'));
+    return;
+  }
+  const ctab = e.target.closest('.copy-tab');
+  if (ctab) {
+    const wrap = ctab.closest('.copy-tabs');
+    const ep = EPISODES.find(x => x.id === wrap.dataset.ep);
+    if (!ep) return;
+    wrap.querySelectorAll('.copy-tab').forEach(x => x.classList.toggle('on', x === ctab));
+    document.getElementById('box-' + ep.id).textContent = ep[ctab.dataset.kind] || '';
+    return;
+  }
+  const gt = e.target.closest('[data-goto]');
+  if (gt) {
+    switchTab('posts');
+    setTimeout(() => {
+      const el = document.getElementById('post-' + gt.dataset.goto);
+      el && el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    return;
+  }
+  const jp = e.target.closest('[data-jump]');
+  if (jp) {
+    currentFilter = 'all';
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('on', b.dataset.filter === 'all'));
+    renderAll();
+    switchTab('sched');
+    setTimeout(() => {
+      const el = document.getElementById('sched-' + jp.dataset.jump);
+      el && el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+    return;
+  }
+  const pv = e.target.closest('[data-preview]');
+  if (pv) {
+    const ep = EPISODES.find(x => x.id === pv.dataset.preview);
+    if (!ep) return;
+    const modal = document.getElementById('vidModal');
+    const v = document.getElementById('modalVideo');
+    document.getElementById('modalTitle').textContent = `${ep.fullTitle}（${fmtMD(ep.date)} ${ep.time}）`;
+    document.getElementById('modalInfo').textContent = `${ep.duration} · ${ep.size}`;
+    const dl = document.getElementById('modalDl');
+    dl.href = ep.video; dl.download = ep.dlName;
+    v.poster = ep.poster; v.src = ep.video;
+    modal.classList.add('on');
+    modal.setAttribute('aria-hidden', 'false');
+    v.play().catch(() => {});
+    return;
+  }
+  const fb = e.target.closest('.filter-btn');
+  if (fb) {
+    currentFilter = fb.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('on', b === fb));
+    renderAll();
+    return;
+  }
+});
+
+function closeModal() {
+  const modal = document.getElementById('vidModal');
+  const v = document.getElementById('modalVideo');
+  v.pause(); v.removeAttribute('src'); v.load();
+  modal.classList.remove('on');
+  modal.setAttribute('aria-hidden', 'true');
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('vidModal').addEventListener('click', e => { if (e.target.id === 'vidModal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('確定要清除所有「已發布」的勾選紀錄嗎？')) return;
+  state = {};
+  saveState(state);
+  renderAll();
+  toast('已重置全部勾選進度');
+});
+
+renderStatic();
+renderAll();
+</script>
+</body>
+</html>
