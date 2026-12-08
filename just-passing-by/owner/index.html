@@ -170,7 +170,7 @@ ul.note li{margin:5px 0;font-size:14.5px}
     </div>
     <div class="top-meta">
       <span class="badge-period">📅 2026/12/14（一）～ 12/19（六）</span>
-      <span class="badge-organic">純自然流量曝光 · IG Reels × FB Reels × LINE VOOM / OA</span>
+      <span class="badge-organic">純自然流量曝光 · IG Reels × FB Reels × LINE VOOM</span>
     </div>
   </div>
 </header>
@@ -193,7 +193,7 @@ ul.note li{margin:5px 0;font-size:14.5px}
       <div class="sp-between">
         <div>
           <h3 style="margin:0">6 天投放總進度</h3>
-          <span class="muted" id="progText">已勾選 0 / 26 項平台發布任務（自動儲存在本機瀏覽器）</span>
+          <span class="muted" id="progText">已勾選 0 / 24 項平台發布任務（自動儲存在本機瀏覽器）</span>
         </div>
         <span class="chip ok" id="progPct">0%</span>
       </div>
@@ -211,7 +211,7 @@ ul.note li{margin:5px 0;font-size:14.5px}
           <li><b>6 天連續日更（EP01 → EP06）</b>：12/14（一）開跑至 12/19（六）壓軸，每天 1 支養出短影音演算法推播慣性。</li>
           <li><b>純自然流量、不投廣告</b>：靠「1 秒抓眼球進場 × 店員淡定接待 × 品牌片尾後反轉彩蛋」衝高完播與轉發。</li>
           <li><b>用餐前黃金時段交錯</b>：平日交錯 <b>11:30（午餐前）</b> 與 <b>17:30（下班晚餐前）</b>，週六提前 <b>11:00</b> 搶假日早午覓食潮。</li>
-          <li><b>三平台免費分工</b>：IG Reels 主打非粉絲曝光（發完轉限動）、FB Reels 打卡觸及三民區在地客、LINE VOOM 每日同步（12/14 與 12/19 加發 LINE OA 群發，省額度又集中拉高觀看）。</li>
+          <li><b>三平台免費分工</b>：IG Reels 主打非粉絲曝光（發完轉限動）、FB Reels 打卡觸及三民區在地客、LINE VOOM 每日免費同步發布（不扣官方帳號訊息則數）。</li>
         </ul>
       </div>
       <div class="card">
@@ -281,12 +281,11 @@ ul.note li{margin:5px 0;font-size:14.5px}
       </div>
 
       <div class="card">
-        <h3>3. LINE VOOM & LINE 官方帳號</h3>
+        <h3>3. LINE VOOM（免費曝光不扣額度）</h3>
         <ol class="step-list">
-          <li><b>每日同步 LINE VOOM（免費不扣額度）</b>：打開「LINE Official Account」App → 點左下角「<b>VOOM</b>」→ 按「＋」建立貼文。</li>
+          <li>打開「<b>LINE Official Account</b>」App → 點左下角「<b>VOOM</b>」→ 按「＋」建立貼文。</li>
           <li>選取當天影片上傳，貼上本頁的「<b>LINE VOOM 文案</b>」後發布，讓 LINE 探索頁與既有好友都能刷到。</li>
-          <li><b>12/14（一）首播 & 12/19（六）壓軸加碼 LINE OA 群發</b>：在這兩天打開「群發訊息」→ 新增「影片訊息」或「文字＋VOOM 貼文連結」，貼上本頁準備好的「<b>LINE OA 群發推播文案</b>」發送給所有好友。</li>
-          <li>其餘 4 天（12/15–12/18）<b>不發群發訊息</b>，只發 LINE VOOM，既不打擾好友又能省下免費訊息則數。</li>
+          <li>LINE VOOM 發文<b>完全免費、不扣官方帳號訊息則數</b>，6 天每天同步發一支即可累積自然觸及。</li>
         </ol>
       </div>
 
@@ -350,14 +349,13 @@ const EPISODES = [
     dlName: 'EP01_閃機車_銓Dubu.mp4',
     coverTip: '建議選「主角閃機車跌進店門、店員淡定扶住」那格當封面，動作最有張力。',
     egg: '片尾彩蛋：吃完走出門口突然失憶「我剛剛原本要去哪？」',
-    role: '系列首播破冰！23 秒節奏最快，IG Reels 發完記得「置頂到主頁」，並發第 1 次 LINE OA 群發。',
+    role: '系列首播破冰！23 秒節奏最快，IG Reels 發完記得「置頂到主頁」，打響連續 6 天日更第一槍。',
     extraTags: '#高雄日常 #三民區晚餐',
     tasks: [
       { id: 'ig', plat: 'IG Reels', text: '上傳 EP01 影片＋貼文案＋打卡「義華店」＋發完「置頂到主頁」' },
       { id: 'igs', plat: 'IG 限動', text: '轉發 EP01 到限動＋加「義華店」地點貼紙＋貼引導語' },
       { id: 'fb', plat: 'FB Reels', text: '確認 IG 同步成功或手動上傳 FB Reels＋打卡＋轉發粉專動態' },
-      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP01 影片＋貼 LINE VOOM 文案（免費曝光）' },
-      { id: 'oa', plat: 'LINE OA 群發', text: '★ 首播推播：發送 LINE 官方帳號群發訊息通知好友開播' }
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP01 影片＋貼 LINE VOOM 文案（免費曝光）' }
     ],
     igfb: `我就只是在義華路走個路，怎麼就開吃了？🍲😂
 
@@ -381,17 +379,7 @@ ${BASE_TAGS} #高雄日常 #三民區晚餐`,
 
 ${STORE}
 
-${BASE_TAGS}`,
-    oa: `🎬 銓Dubu嘟布 趣味短片系列開播啦！
-
-《我就路過，怎麼就開吃了？》EP01《閃機車》今日首播 🍲
-走在義華路只是想閃個機車，怎麼就莫名其妙坐下來吃豆腐煲了？
-（偷偷說：一定要看到最後 3 秒彩蛋 😂）
-
-👉 12/14（一）～ 12/19（六）連續 6 天每天更新一集！
-今晚不知道吃什麼？路過義華路 468 號，直接進來開吃暖胃剛剛好 🔥
-
-${STORE}`
+${BASE_TAGS}`
   },
   {
     ep: '02',
@@ -605,14 +593,13 @@ ${BASE_TAGS}`,
     dlName: 'EP06_聖誕老人滾進店_銓Dubu.mp4',
     coverTip: '建議選「聖誕老人坐在餐桌前、店員端上熱騰騰豆腐煲」那格當封面，節慶感滿分！',
     egg: '片尾彩蛋：聖誕老人在夜空開心哼歌飛行，白鬍子上還掛著豆腐煲的菜渣！',
-    role: '系列壓軸最終回！週六 11:00 搶先點燃聖誕聚餐氣氛，並發第 2 次 LINE OA 群發收官。',
+    role: '系列壓軸最終回！週六 11:00 搶先點燃聖誕聚餐氣氛，搭配 IG 精選動態收尾延續聖誕週熱度。',
     extraTags: '#高雄聖誕美食 #聖誕節聚餐',
     tasks: [
       { id: 'ig', plat: 'IG Reels', text: '上傳 EP06 壓軸影片＋貼文案＋選聖誕封面＋打卡「義華店」' },
       { id: 'igs', plat: 'IG 限動', text: '轉發 EP06 到限動＋收進「我就路過」精選動態' },
       { id: 'fb', plat: 'FB Reels', text: '同步或手動發布 FB Reels＋打卡「義華店」＋轉發粉專動態' },
-      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP06 影片＋貼 LINE VOOM 文案' },
-      { id: 'oa', plat: 'LINE OA 群發', text: '★ 聖誕壓軸推播：發送 LINE 官方帳號群發訊息收尾＋邀請週末/聖誕來店' }
+      { id: 'voom', plat: 'LINE VOOM', text: '上傳 EP06 影片＋貼 LINE VOOM 文案' }
     ],
     igfb: `【最終回壓軸】送禮物送到一半滾進豆腐煲店，聖誕老人也逃不過義華路的魔力 🎅🛷🍲
 
@@ -638,17 +625,7 @@ ${BASE_TAGS} #高雄聖誕美食 #聖誕節聚餐`,
 
 ${STORE}
 
-${BASE_TAGS}`,
-    oa: `🎅🎄 壓軸最終回！聖誕老人也滾進銓Dubu啦！
-
-《我就路過，怎麼就開吃了？》EP06《聖誕老人滾進店》正式上線 🍲
-連趕著送禮物的聖誕老人，都抵擋不了滾燙豆腐煲的香氣～
-（看到最後 3 秒記得注意他的白鬍子 😂）
-
-✨ 6 集全系列已經全部上線，歡迎到我們的 IG / FB / LINE VOOM 一次補齊！
-這個週末與即將到來的聖誕節，來義華店點一鍋熱騰騰的豆腐煲暖胃吧 ❤️
-
-${STORE}`
+${BASE_TAGS}`
   }
 ];
 
@@ -716,7 +693,6 @@ function schedCardHTML(ep, isNext) {
           <div class="row" style="gap:6px;margin-bottom:4px">
             <span class="chip navy">EP${ep.ep}</span>
             <span class="tag">${ep.duration} · ${ep.size}</span>
-            ${ep.oa ? '<span class="chip red">含 LINE OA 群發</span>' : ''}
             <span class="chip ${st.allDone ? 'ok' : ''}">${st.done}/${st.total} 完成</span>
           </div>
           <h4>${ep.fullTitle}</h4>
@@ -813,7 +789,6 @@ function renderStatic() {
           <button class="copy-tab on" data-kind="igfb">IG / FB Reels 文案</button>
           <button class="copy-tab" data-kind="story">IG 限動引導語</button>
           <button class="copy-tab" data-kind="voom">LINE VOOM 文案</button>
-          ${ep.oa ? '<button class="copy-tab" data-kind="oa">★ LINE OA 群發推播</button>' : ''}
         </div>
 
         <pre class="copy-box" id="box-${ep.id}">${esc(ep.igfb)}</pre>
